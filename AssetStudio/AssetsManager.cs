@@ -62,6 +62,28 @@ namespace AssetStudio
             ProcessAssets();
         }
 
+        internal void LoadPreparedFile(FileReader reader)
+        {
+            importFiles.Add(reader.FullPath);
+            importFilesHash.Add(reader.FileName);
+
+            try
+            {
+                Progress.Reset();
+                LoadFile(reader);
+            }
+            finally
+            {
+                importFiles.Clear();
+                importFilesHash.Clear();
+                noexistFiles.Clear();
+                assetsFileListHash.Clear();
+            }
+
+            ReadAssets();
+            ProcessAssets();
+        }
+
         private void LoadFile(string fullName)
         {
             var reader = new FileReader(fullName);

@@ -11,12 +11,18 @@
 
   <ItemGroup Condition=" '$(TargetFramework)' != 'net472' ">
     <PackageReference Include="K4os.Compression.LZ4" Version="1.2.16" />
+    <PackageReference Include="ZstdSharp.Port" Version="0.8.0" />
   </ItemGroup>
 
   <ItemGroup Condition=" '$(TargetFramework)' == 'net472' ">
-    <PackageReference Include="System.Memory" Version="4.5.4" />
+    <PackageReference Include="System.Memory" Version="4.5.5" />
     <PackageReference Include="System.IO.Compression" Version="4.0.0" />
     <PackageReference Include="K4os.Compression.LZ4" Version="1.1.11" />
+    <PackageReference Include="ZstdSharp.Port" Version="0.8.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\unity_zstd_dict_67d68118.bin" LogicalName="AssetStudio.Resources.UnityZstdDictionary.67d68118.bin" />
   </ItemGroup>
 
 </Project>

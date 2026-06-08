@@ -49,5 +49,23 @@ namespace AssetStudio.Tests
                 File.Delete(path);
             }
         }
+
+        [Fact]
+        public void ReadsLocalAb01860SampleWhenPresent()
+        {
+            var samplePath = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "AssetBundle", "ab_0_1860.ab"));
+            if (!File.Exists(samplePath))
+            {
+                return;
+            }
+
+            var result = AssetBundleInfoReader.ReadFromFileInternal(samplePath, 0, 0);
+
+            Assert.Equal("UnityFS", result.Header.Signature);
+            Assert.Equal(6u, result.Header.Version);
+            Assert.NotEmpty(result.Streams);
+            Assert.NotEmpty(result.SerializedFiles);
+            Assert.NotEmpty(result.Objects);
+        }
     }
 }

@@ -31,6 +31,7 @@ namespace AssetStudioGUI
 {
     partial class AssetStudioGUIForm : Form
     {
+        private const string DummyDllPathNotSelectedText = "(not selected)";
         private AssetItem lastSelectedItem;
         private DirectBitmap imageTexture;
         private string tempClipboard;
@@ -98,6 +99,7 @@ namespace AssetStudioGUI
             Thread.CurrentThread.CurrentCulture = new CultureInfo("en-US");
             InitializeComponent();
             Text = $"AssetStudioGUI v{Application.ProductVersion}";
+            UpdateDummyDllPathMenuItem(null);
             delayTimer = new System.Timers.Timer(800);
             delayTimer.Elapsed += new ElapsedEventHandler(delayTimer_Elapsed);
             displayAll.Checked = Properties.Settings.Default.displayAll;
@@ -452,6 +454,25 @@ namespace AssetStudioGUI
 
             Properties.Settings.Default.displayInfo = displayInfo.Checked;
             Properties.Settings.Default.Save();
+        }
+
+        private void selectDummyDllToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            var openFolderDialog = new OpenFolderDialog();
+            openFolderDialog.Title = "Select Dummy DLL Folder";
+            if (openFolderDialog.ShowDialog(this) == DialogResult.OK)
+            {
+                assemblyLoader.Clear();
+                assemblyLoader.Load(openFolderDialog.Folder);
+                UpdateDummyDllPathMenuItem(openFolderDialog.Folder);
+            }
+        }
+
+        private void UpdateDummyDllPathMenuItem(string path)
+        {
+            dummyDllPathToolStripMenuItem.Text = string.IsNullOrEmpty(path)
+                ? DummyDllPathNotSelectedText
+                : path;
         }
 
         private void showExpOpt_Click(object sender, EventArgs e)
@@ -1220,6 +1241,7 @@ namespace AssetStudioGUI
             Text = $"AssetStudioGUI v{Application.ProductVersion}";
             assetsManager.Clear();
             assemblyLoader.Clear();
+            UpdateDummyDllPathMenuItem(null);
             exportableAssets.Clear();
             visibleAssets.Clear();
             sceneTreeView.Nodes.Clear();

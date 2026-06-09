@@ -507,14 +507,25 @@ namespace AssetStudio
                     }
                     catch (Exception e)
                     {
-                        var sb = new StringBuilder();
-                        sb.AppendLine("Unable to load object")
-                            .AppendLine($"Assets {assetsFile.fileName}")
-                            .AppendLine($"Path {assetsFile.originalPath}")
-                            .AppendLine($"Type {objectReader.type}")
-                            .AppendLine($"PathID {objectInfo.m_PathID}")
-                            .Append(e);
-                        Logger.Error(sb.ToString());
+                        try
+                        {
+                            var obj = new Object(objectReader);
+                            assetsFile.AddObject(obj);
+                            Logger.Warning($"Unable to load {objectReader.type} object {objectInfo.m_PathID} from {assetsFile.fileName}; loaded as raw Object.{Environment.NewLine}{e}");
+                        }
+                        catch (Exception fallbackException)
+                        {
+                            var sb = new StringBuilder();
+                            sb.AppendLine("Unable to load object")
+                                .AppendLine($"Assets {assetsFile.fileName}")
+                                .AppendLine($"Path {assetsFile.originalPath}")
+                                .AppendLine($"Type {objectReader.type}")
+                                .AppendLine($"PathID {objectInfo.m_PathID}")
+                                .AppendLine(e.ToString())
+                                .AppendLine("Unable to load object as raw Object")
+                                .Append(fallbackException);
+                            Logger.Error(sb.ToString());
+                        }
                     }
 
                     Progress.Report(++i, progressCount);

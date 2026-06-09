@@ -43,6 +43,9 @@
             this.displayInfo = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItem14 = new System.Windows.Forms.ToolStripMenuItem();
             this.specifyUnityVersion = new System.Windows.Forms.ToolStripTextBox();
+            this.dummyDllToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.selectDummyDllToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.dummyDllPathToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.showExpOpt = new System.Windows.Forms.ToolStripMenuItem();
             this.modelToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.exportAllObjectssplitToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
@@ -214,6 +217,7 @@
             this.enablePreview,
             this.displayInfo,
             this.toolStripMenuItem14,
+            this.dummyDllToolStripMenuItem,
             this.showExpOpt});
             this.optionsToolStripMenuItem.Name = "optionsToolStripMenuItem";
             this.optionsToolStripMenuItem.Size = new System.Drawing.Size(66, 21);
@@ -266,7 +270,30 @@
             this.specifyUnityVersion.Font = new System.Drawing.Font("Microsoft YaHei UI", 9F);
             this.specifyUnityVersion.Name = "specifyUnityVersion";
             this.specifyUnityVersion.Size = new System.Drawing.Size(100, 23);
-            // 
+            //
+            // dummyDllToolStripMenuItem
+            //
+            this.dummyDllToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.selectDummyDllToolStripMenuItem,
+            this.dummyDllPathToolStripMenuItem});
+            this.dummyDllToolStripMenuItem.Name = "dummyDllToolStripMenuItem";
+            this.dummyDllToolStripMenuItem.Size = new System.Drawing.Size(223, 22);
+            this.dummyDllToolStripMenuItem.Text = "Dummy Dll";
+            //
+            // selectDummyDllToolStripMenuItem
+            //
+            this.selectDummyDllToolStripMenuItem.Name = "selectDummyDllToolStripMenuItem";
+            this.selectDummyDllToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.selectDummyDllToolStripMenuItem.Text = "Select";
+            this.selectDummyDllToolStripMenuItem.Click += new System.EventHandler(this.selectDummyDllToolStripMenuItem_Click);
+            //
+            // dummyDllPathToolStripMenuItem
+            //
+            this.dummyDllPathToolStripMenuItem.Enabled = false;
+            this.dummyDllPathToolStripMenuItem.Name = "dummyDllPathToolStripMenuItem";
+            this.dummyDllPathToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.dummyDllPathToolStripMenuItem.Text = "(not selected)";
+            //
             // showExpOpt
             // 
             this.showExpOpt.Name = "showExpOpt";
@@ -1208,6 +1235,9 @@
         private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem13;
         private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem14;
         private System.Windows.Forms.ToolStripTextBox specifyUnityVersion;
+        private System.Windows.Forms.ToolStripMenuItem dummyDllToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem selectDummyDllToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem dummyDllPathToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem15;
     }
 }

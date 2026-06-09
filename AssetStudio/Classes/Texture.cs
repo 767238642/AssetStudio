@@ -18,6 +18,10 @@ namespace AssetStudio
                     var m_IsAlphaChannelOptional = reader.ReadBoolean();
                 }
                 reader.AlignStream();
+                if (version[0] >= 2021) //2021 and up
+                {
+                    var m_TagString = reader.ReadAlignedString();
+                }
             }
         }
     }
